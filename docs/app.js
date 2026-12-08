@@ -4,53 +4,10 @@ const form = document.querySelector("#registration-form");
 const fields = document.querySelector("#registration-fields");
 const submit = form.querySelector("button[type='submit']");
 const formStatus = document.querySelector("#registration-status");
-const attendeeList = document.querySelector("#attendee-list");
-const attendeeStatus = document.querySelector("#attendee-status");
-const retry = document.querySelector("#attendee-retry");
-const byName = new Intl.Collator("en", { sensitivity: "base" });
 
 function message(text, kind = "") {
   formStatus.textContent = text;
   formStatus.dataset.kind = kind;
-}
-
-async function request(path, options = {}) {
-  return fetch(`${api}${path}`, {
-    credentials: "omit",
-    cache: "no-store",
-    signal: AbortSignal.timeout(12000),
-    ...options,
-  });
-}
-
-async function loadAttendees() {
-  attendeeStatus.textContent = "Loading the attendee list…";
-  retry.hidden = true;
-
-  try {
-    const response = await request("/attendees");
-    if (!response.ok) throw new Error("Attendee list unavailable");
-    const { attendees } = await response.json();
-    const rows = attendees.sort((a, b) =>
-      byName.compare(a.name, b.name) || byName.compare(a.university, b.university)
-    ).map(({ name, university }) => {
-      const row = document.createElement("li");
-      const who = document.createElement("strong");
-      const affiliation = document.createElement("span");
-      who.textContent = name;
-      affiliation.textContent = university;
-      row.append(who, affiliation);
-      return row;
-    });
-    attendeeList.replaceChildren(...rows);
-    attendeeList.hidden = rows.length === 0;
-    attendeeStatus.textContent = rows.length === 0
-      ? "No attendees have registered yet."
-      : `${rows.length} registered attendee${rows.length === 1 ? "" : "s"}`;
-  } catch {
-    attendeeStatus.textContent = "The attendee list is unavailable right now.";
-    retry.hidden = false;
-  }
 }
 
 form.addEventListener("submit", async (event) => {
@@ -61,10 +18,13 @@ form.addEventListener("submit", async (event) => {
   message("Submitting your registration…");
 
   try {
-    const response = await request("/register", {
+    const response = await fetch(`${api}/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
+      credentials: "omit",
+      cache: "no-store",
+      signal: AbortSignal.timeout(12000),
     });
     const result = await response.json();
     if (!response.ok) {
@@ -75,7 +35,6 @@ form.addEventListener("submit", async (event) => {
 
     form.reset();
     message("You’re registered. We’ll see you in Iowa City!", "success");
-    await loadAttendees();
   } catch {
     message("We couldn’t confirm your registration. Please try again or contact the organizer.", "error");
   } finally {
@@ -84,5 +43,3 @@ form.addEventListener("submit", async (event) => {
 });
 
 fields.disabled = false;
-retry.addEventListener("click", loadAttendees);
-void loadAttendees();

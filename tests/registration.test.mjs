@@ -5,7 +5,7 @@ import test from "node:test";
 const api = "http://127.0.0.1:8787";
 const origin = "http://127.0.0.1:8765";
 
-test("invitees can register once; the public roster omits their email and code", async () => {
+test("invitees can register once and registrations are private", async () => {
   const code = "preview-only";
   const email = `check-${randomUUID()}@example.org`;
   const name = "Zoë Example";
@@ -35,11 +35,6 @@ test("invitees can register once; the public roster omits their email and code",
   assert.equal((await register({ name, university: "Different university", email: email.toUpperCase(), code })).status, 409);
 
   const publicList = await fetch(`${api}/attendees`);
-  assert.equal(publicList.status, 200);
-  const body = await publicList.text();
-  assert.ok(!body.includes(email));
-  assert.ok(!body.includes(code));
-  const { attendees } = JSON.parse(body);
-  assert.ok(attendees.some((entry) => entry.name === name && entry.university === university));
-  assert.ok(attendees.every((entry) => Object.keys(entry).sort().join() === "name,university"));
+  assert.equal(publicList.status, 404);
+  assert.deepEqual(await publicList.json(), { error: "Not found." });
 });

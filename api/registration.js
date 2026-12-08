@@ -18,10 +18,6 @@ export class ConferenceRegistrations extends DurableObject {
     `);
   }
 
-  list() {
-    return this.sql.exec("SELECT name, university FROM registrations ORDER BY name, university").toArray();
-  }
-
   register({ email, name, university }) {
     const inserted = this.sql.exec(`
       INSERT INTO registrations (email, name, university, registered_at)
@@ -119,10 +115,6 @@ export default {
     }
 
     try {
-      if (pathname === "/attendees" && request.method === "GET") {
-        const attendees = await env.REGISTRATIONS.getByName(CONFERENCE).list();
-        return json({ attendees });
-      }
       if (pathname !== "/register") return fail(404, "Not found.");
       if (origin !== env.SITE_ORIGIN) return fail(403, "Open the conference website to register.");
       if (request.method !== "POST") return fail(405, "Use the registration form to submit your details.");

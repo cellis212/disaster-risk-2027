@@ -11,7 +11,7 @@
   <title>Disaster Risk and Climate Finance Conference · Iowa 2027</title>
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,7 +24,6 @@
       <nav aria-label="Conference navigation">
         <a href="#program">Program</a>
         <a href="#hotel">Hotel</a>
-        <a href="#attendees">Attendees</a>
         <a class="nav-register" href="#register">Register</a>
       </nav>
     </div>
@@ -179,7 +178,7 @@
               <input name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" required>
             </label>
           </div>
-          <p class="privacy-note" id="registration-privacy">By registering, you agree to have your name and affiliation shown on the public attendee list below. The organizers keep your email private.</p>
+          <p class="privacy-note" id="registration-privacy">Only the conference organizers can view your registration details.</p>
           <button class="button button-gold submit" type="submit" aria-describedby="registration-privacy">Register <span aria-hidden="true">→</span></button>
         </fieldset>
         <p id="registration-status" class="form-status" role="status" aria-atomic="true"></p>
@@ -187,20 +186,6 @@
       </form>
     </section>
 
-    <section class="attendee-section" id="attendees" aria-labelledby="attendees-title">
-      <div class="wrap attendee-inner">
-        <div class="section-intro">
-          <p class="eyebrow section-kicker">Conference roster</p>
-          <h2 id="attendees-title">Registered attendees</h2>
-        </div>
-        <div class="attendee-panel">
-          <p id="attendee-status" role="status" aria-atomic="true">Loading the attendee list…</p>
-          <button type="button" id="attendee-retry" class="text-button" hidden>Reload attendee list</button>
-          <ul id="attendee-list" class="attendee-list" aria-label="Registered names and affiliations" hidden></ul>
-          <noscript><p>Enable JavaScript to see the attendee list.</p></noscript>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
