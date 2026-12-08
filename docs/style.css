@@ -134,7 +134,7 @@ fieldset { margin: 0; border: 0; padding: 0; min-inline-size: 0; }
   font-size: 1rem; font-weight: 400;
 }
 .form-grid input:disabled { background: #f1f3ec; }
-.privacy-note { margin-block: .95rem; font-size: .84rem; color: var(--muted); }
+.registration-form .submit { margin-top: .95rem; }
 .form-status { font-size: .9rem; font-weight: 650; }
 .form-status:not(:empty) { margin-top: .85rem; }
 .form-status[data-kind="error"] { color: #992b21; }
